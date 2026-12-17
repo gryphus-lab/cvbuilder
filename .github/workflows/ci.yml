@@ -24,7 +24,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup mise
-        uses: jdx/mise-action@v5.5.0
+        uses: jdx/mise-action@v5.6.0
         with:
           install: true
           cache: true
@@ -78,7 +78,7 @@ jobs:
         # the pipeline (code quality is advisory, not a merge gate).
         if: ${{ github.actor != 'dependabot[bot]' && steps.sonar_token.outputs.available == 'true' }}
         continue-on-error: true
-        uses: SonarSource/sonarqube-scan-action@v8
+        uses: SonarSource/sonarqube-scan-action@v9
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
